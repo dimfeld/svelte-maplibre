@@ -14,12 +14,26 @@
     oncontextmenu?: (e: maplibregl.MapMouseEvent) => void;
     onmousemove?: (e: MapMoveEvent) => void;
     onmovestart?: (e: MapMoveEvent) => void;
+    onmove?: (e: MapMoveEvent) => void;
     onmoveend?: (e: MapMoveEvent) => void;
+    /** Fired when a "drag to pan" interaction starts. */
+    ondragstart?: (e: maplibregl.MapMovementEvent) => void;
+    /** Fired repeatedly during a "drag to pan" interaction. */
+    ondrag?: (e: maplibregl.MapMovementEvent) => void;
+    /** Fired when a "drag to pan" interaction ends. */
+    ondragend?: (e: maplibregl.MapMovementEvent) => void;
     onzoomstart?: (e: maplibregl.MapMovementEvent) => void;
     onzoom?: (e: maplibregl.MapMovementEvent) => void;
     onzoomend?: (e: maplibregl.MapMovementEvent) => void;
+    onpitchstart?: (e: maplibregl.MapMovementEvent) => void;
     onpitch?: (e: maplibregl.MapMovementEvent) => void;
+    onpitchend?: (e: maplibregl.MapMovementEvent) => void;
+    /** Fired when a "drag to rotate" interaction starts. */
+    onrotatestart?: (e: maplibregl.MapMovementEvent) => void;
+    /** Fired repeatedly during a "drag to rotate" interaction. */
     onrotate?: (e: maplibregl.MapMovementEvent) => void;
+    /** Fired when a "drag to rotate" interaction ends. */
+    onrotateend?: (e: maplibregl.MapMovementEvent) => void;
     onwheel?: (e: maplibregl.MapWheelEvent) => void;
     ondata?: (e: maplibregl.MapSourceDataEvent | maplibregl.MapStyleDataEvent) => void;
     onstyledata?: (e: maplibregl.MapStyleDataEvent) => void;
@@ -60,12 +74,20 @@
     'contextmenu',
     'mousemove',
     'movestart',
+    'move',
     'moveend',
+    'dragstart',
+    'drag',
+    'dragend',
     'zoomstart',
     'zoom',
     'zoomend',
+    'pitchstart',
     'pitch',
+    'pitchend',
+    'rotatestart',
     'rotate',
+    'rotateend',
     'wheel',
     'data',
     'styledata',
