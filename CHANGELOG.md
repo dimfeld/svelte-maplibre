@@ -1,5 +1,11 @@
 # svelte-maplibre
 
+## 2.1.0
+
+### Minor Changes
+
+- [#308](https://github.com/dimfeld/svelte-maplibre/pull/308) [`43bfd05`](https://github.com/dimfeld/svelte-maplibre/commit/43bfd055bb9cf8ef77f911ceec347bfe097c4450) Thanks [@dimfeld](https://github.com/dimfeld)! - Add `ondragstart`, `ondrag` and `ondragend` handlers to `MapLibre` and `MapEvents`. Also add the other missing movement events: `onmove`, `onpitchstart`, `onpitchend`, `onrotatestart` and `onrotateend`.
+
 ## 2.0.1
 
 ### Patch Changes
