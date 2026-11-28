@@ -107,12 +107,26 @@
     onmousemove?: (e: maplibregl.MapMouseEvent) => void;
     oncontextmenu?: (e: maplibregl.MapMouseEvent) => void;
     onmovestart?: (e: MapMoveEvent) => void;
+    onmove?: (e: MapMoveEvent) => void;
     onmoveend?: (e: MapMoveEvent) => void;
+    /** Fired when a "drag to pan" interaction starts. */
+    ondragstart?: (e: maplibregl.MapMovementEvent) => void;
+    /** Fired repeatedly during a "drag to pan" interaction. */
+    ondrag?: (e: maplibregl.MapMovementEvent) => void;
+    /** Fired when a "drag to pan" interaction ends. */
+    ondragend?: (e: maplibregl.MapMovementEvent) => void;
     onzoomstart?: (e: maplibregl.MapMovementEvent) => void;
     onzoom?: (e: maplibregl.MapMovementEvent) => void;
     onzoomend?: (e: maplibregl.MapMovementEvent) => void;
+    onpitchstart?: (e: maplibregl.MapMovementEvent) => void;
     onpitch?: (e: maplibregl.MapMovementEvent) => void;
+    onpitchend?: (e: maplibregl.MapMovementEvent) => void;
+    /** Fired when a "drag to rotate" interaction starts. */
+    onrotatestart?: (e: maplibregl.MapMovementEvent) => void;
+    /** Fired repeatedly during a "drag to rotate" interaction. */
     onrotate?: (e: maplibregl.MapMovementEvent) => void;
+    /** Fired when a "drag to rotate" interaction ends. */
+    onrotateend?: (e: maplibregl.MapMovementEvent) => void;
     onwheel?: (e: maplibregl.MapWheelEvent) => void;
     ondata?: (e: maplibregl.MapSourceDataEvent | maplibregl.MapStyleDataEvent) => void;
     onstyleload?: (e: StyleLoadEvent) => void;
@@ -170,12 +184,20 @@
     onmousemove,
     oncontextmenu,
     onmovestart,
+    onmove,
     onmoveend,
+    ondragstart,
+    ondrag,
+    ondragend,
     onzoomstart,
     onzoom,
     onzoomend,
+    onpitchstart,
     onpitch,
+    onpitchend,
+    onrotatestart,
     onrotate,
+    onrotateend,
     onwheel,
     ondata,
     onstyleload,
@@ -337,6 +359,19 @@
       }
     });
 
+    if (onmove) {
+      map.on('move', onmove);
+    }
+    if (ondragstart) {
+      map.on('dragstart', ondragstart);
+    }
+    if (ondrag) {
+      map.on('drag', ondrag);
+    }
+    if (ondragend) {
+      map.on('dragend', ondragend);
+    }
+
     if (onclick) {
       map.on('click', onclick);
     }
@@ -358,11 +393,23 @@
     if (onzoomend) {
       map.on('zoomend', onzoomend);
     }
+    if (onpitchstart) {
+      map.on('pitchstart', onpitchstart);
+    }
     if (onpitch) {
       map.on('pitch', onpitch);
     }
+    if (onpitchend) {
+      map.on('pitchend', onpitchend);
+    }
+    if (onrotatestart) {
+      map.on('rotatestart', onrotatestart);
+    }
     if (onrotate) {
       map.on('rotate', onrotate);
+    }
+    if (onrotateend) {
+      map.on('rotateend', onrotateend);
     }
     if (onwheel) {
       map.on('wheel', onwheel);
